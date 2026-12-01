@@ -10,15 +10,22 @@ class SiswaSeeder extends Seeder
     public function run(): void
     {
         $siswa = [
-            ['nama' => 'Ahmad Fauzi', 'kelas' => '10A', 'tanggal_lahir' => '2005-03-15'],
-            ['nama' => 'Siti Nurhaliza', 'kelas' => '10B', 'tanggal_lahir' => '2005-07-22'],
-            ['nama' => 'Budi Santoso', 'kelas' => '11A', 'tanggal_lahir' => '2004-01-10'],
-            ['nama' => 'Rina Wijaya', 'kelas' => '11B', 'tanggal_lahir' => '2004-05-30'],
-            ['nama' => 'Dewi Lestari', 'kelas' => '12A', 'tanggal_lahir' => '2003-09-12'],
+            ['nama' => 'Ahmad Fauzi', 'kelas' => '10A', 'jenis_kelamin' => 'Laki-laki'],
+            ['nama' => 'Siti Nurhaliza', 'kelas' => '10B', 'jenis_kelamin' => 'Perempuan'],
+            ['nama' => 'Budi Santoso', 'kelas' => '11A', 'jenis_kelamin' => 'Laki-laki'],
+            ['nama' => 'Rina Wijaya', 'kelas' => '11B', 'jenis_kelamin' => 'Perempuan'],
+            ['nama' => 'Dewi Lestari', 'kelas' => '12A', 'jenis_kelamin' => 'Perempuan'],
         ];
 
         foreach ($siswa as $s) {
-            Siswa::create($s);
+            Siswa::updateOrCreate(
+                ['nama' => ['nama'], 'kelas' => ['kelas']],
+                [
+                    'jurusan' => null,
+                    'jenis_kelamin' => ['jenis_kelamin'],
+                    'no_hp' => null,
+                ],
+            );
         }
     }
 }

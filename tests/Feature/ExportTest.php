@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExportTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_uks_tables_can_be_exported_as_pdf_and_excel(): void
     {
         foreach (['siswa', 'obat', 'kunjungan'] as $type) {
